@@ -1,24 +1,42 @@
 # 🛍️ Product Recommendation System
 
-A Machine Learning-based Product Recommendation System that suggests relevant products to users based on their past interactions using collaborative filtering techniques.
+A complete **Machine Learning-based Product Recommendation System** built using **Collaborative Filtering (SVD)**.
+This project provides multiple interfaces including **Terminal, Web (Flask), and Desktop GUI (Tkinter)** for interacting with the recommendation engine.
 
 ---
 
 ## 🚀 Project Overview
 
-This project builds a recommendation engine using real-world retail data. It analyzes user purchase behavior and predicts products that a user is likely to buy.
-
-The system uses **Collaborative Filtering** to generate personalized recommendations.
+This system analyzes user-product interactions and predicts products a user is likely to prefer.
+It uses **SVD (Singular Value Decomposition)** from the `scikit-surprise` library to generate personalized recommendations.
 
 ---
 
-## 🧠 Features
+## ✨ Features
 
-* 📊 Data preprocessing and cleaning
-* 🔍 Exploratory Data Analysis (EDA)
-* 🤖 Recommendation using Collaborative Filtering
-* 📈 Visualization of insights
-* 🌐 Streamlit-based user interface (optional)
+* 🔹 Collaborative Filtering using SVD
+* 🔹 Terminal-based interactive menu
+* 🔹 Flask Web Application
+* 🔹 Tkinter Desktop GUI
+* 🔹 Add new user ratings dynamically
+* 🔹 Retrain model with updated data
+* 🔹 Real-time recommendation generation
+
+---
+
+## 📸 Application Preview
+
+<img src="screenshot.png" width="900">
+
+---
+
+## 🧠 How It Works
+
+1. Load user-product-rating dataset
+2. Convert data into user-item matrix
+3. Train SVD model on dataset
+4. Predict ratings for unseen products
+5. Recommend top products to users
 
 ---
 
@@ -29,74 +47,88 @@ The system uses **Collaborative Filtering** to generate personalized recommendat
 
   * Pandas
   * NumPy
-  * Matplotlib
-  * Seaborn
-  * Scikit-learn / Surprise
-* **Framework:** Streamlit (for UI)
+  * Scikit-Surprise
+  * Flask
+  * Tkinter
 
 ---
 
 ## 📂 Project Structure
 
-```
-Recommends-products.py/
-│── data/
-│── notebooks/
-│── app.py
-│── recommender.py
-│── requirements.txt
+```bash id="3u8xzt"
+Product-Recommendation-System/
+│── Recommends_products.py
+│── screenshot.png
 │── README.md
+│── ratings_data.csv
+│── svd_model.pkl
 ```
 
 ---
 
-## ⚙️ How It Works
+## ⚙️ Installation & Setup
 
-1. Load and preprocess the dataset
-2. Convert user-item interactions into a matrix
-3. Apply Collaborative Filtering algorithm
-4. Predict ratings for unseen products
-5. Recommend top products to the user
+### 1️⃣ Clone the Repository
+
+```bash id="ffh8cc"
+git clone https://github.com/Shubhampanwar20/Recommends-products.py
+cd Recommends-products.py
+```
+
+### 2️⃣ Create Virtual Environment (Recommended)
+
+```bash id="eb4ixq"
+conda create -n recsys python=3.10
+conda activate recsys
+```
+
+### 3️⃣ Install Dependencies
+
+```bash id="95v2be"
+pip install pandas numpy==1.24.4 scikit-surprise flask
+```
 
 ---
 
 ## ▶️ How to Run
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Shubhampanwar20/Recommends-products.py
-cd Recommends-products.py
+```bash id="yl9dw1"
+python Recommends_products.py
 ```
 
-### 2. Install dependencies
+### Choose Interface:
 
-```bash
-pip install -r requirements.txt
-```
+* `1` → Terminal Interface
+* `2` → Flask Web App
+* `3` → Tkinter GUI
 
-### 3. Run the application
+---
 
-```bash
-streamlit run app.py
+## 🌐 Running Web App
+
+After selecting option `2`, open:
+
+```id="p0oaqd"
+http://127.0.0.1:5000
 ```
 
 ---
 
-## 📸 Output (Add Screenshots Here)
+## 📊 Example Output
 
-* Recommendation results
-* Graphs and visualizations
-* Streamlit UI
+* Laptop — Predicted Rating: 4.09
+* Monitor — Predicted Rating: 3.96
+* Keyboard — Predicted Rating: 3.95
 
 ---
 
-## 📌 Future Improvements
+## 🔮 Future Improvements
 
-* 🔹 Add deep learning-based recommendations
-* 🔹 Improve UI/UX
-* 🔹 Deploy using cloud (AWS / Render / HuggingFace)
-* 🔹 Add real-time user input
+* 🔹 Add product images
+* 🔹 Improve UI using Bootstrap
+* 🔹 Deploy on cloud (Render / AWS)
+* 🔹 Use deep learning models
+* 🔹 Add user authentication
 
 ---
 
@@ -108,6 +140,6 @@ streamlit run app.py
 
 ---
 
-## ⭐ If you like this project
+## ⭐ Support
 
-Give it a ⭐ on GitHub and share it!
+If you like this project, give it a ⭐ on GitHub!
