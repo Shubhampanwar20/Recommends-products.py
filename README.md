@@ -59,9 +59,10 @@ It uses **SVD (Singular Value Decomposition)** from the `scikit-surprise` librar
 Product-Recommendation-System/
 │── Recommends_products.py
 │── screenshot.png
+│── evaluate_svd.py          (MovieLens 100K evaluation)
 │── README.md
-│── ratings_data.csv
-│── svd_model.pkl
+│── ratings_data.csv         (created when you add ratings)
+│── svd_model.pkl            (created when the model is trained)
 ```
 
 ---
