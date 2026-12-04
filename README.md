@@ -143,3 +143,20 @@ http://127.0.0.1:5000
 ## ⭐ Support
 
 If you like this project, give it a ⭐ on GitHub!
+
+## Evaluation on MovieLens 100K
+
+`evaluate_svd.py` trains and tunes the SVD model on the MovieLens 100K dataset (100,000 real ratings). 20% of the ratings are held out as a final test set; SVD hyperparameters are tuned on the remaining 80% with GridSearchCV and 5-fold cross-validation.
+
+| Model | RMSE (20% hold-out) |
+|---|---|
+| Global mean baseline | 1.1388 |
+| BaselineOnly (user + item biases) | 0.9505 |
+| Default SVD | 0.9406 |
+| **Tuned SVD** | **0.9324** |
+
+Best parameters: `n_factors=100, n_epochs=30, lr_all=0.005, reg_all=0.1`. The tuned model has an RMSE 18.1% lower than the global-mean baseline. Tuning improved on default SVD by about 1%.
+
+Run it with: `echo Y | python evaluate_svd.py`
+
+Note: the Flask and Tkinter apps use a small built-in sample dataset (60 ratings) for demonstration. The MovieLens evaluation above is a separate script.
